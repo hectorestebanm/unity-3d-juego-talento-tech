@@ -31,7 +31,12 @@ public class AtaqueJugador : MonoBehaviour
     void Atacar()
     {
         // Cuando tengas la animación, creá un Trigger "atacar" en el Animator y descomentá:
-        // animator.SetTrigger("atacar");
+        animator.SetTrigger("atacarHeroe");
+        StartCoroutine(AplicarDaño(0.20f));
+    }
+    System.Collections.IEnumerator AplicarDaño(float espera)
+    {
+        yield return new WaitForSeconds(espera);
 
         Vector3 centro = transform.position + transform.forward * distanciaFrente;
         Collider[] golpeados = Physics.OverlapSphere(centro, alcance, capasGolpeables);
@@ -48,6 +53,7 @@ public class AtaqueJugador : MonoBehaviour
             }
         }
     }
+
 
     // Dibuja el área del golpe en la Scene para ajustarla
     void OnDrawGizmosSelected()

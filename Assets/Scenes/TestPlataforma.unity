@@ -409,6 +409,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6565ee8dbc4a0e54fafdc1dcbd5ba3b8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 182672171}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6565ee8dbc4a0e54fafdc1dcbd5ba3b8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 182672173}
   m_SourcePrefab: {fileID: 100100000, guid: 6565ee8dbc4a0e54fafdc1dcbd5ba3b8, type: 3}
 --- !u!1 &182672163 stripped
 GameObject:
@@ -514,6 +517,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Jump2
   jumpForce: 8
   rayLength: 0.3
+--- !u!114 &182672173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 182672163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b305145fe947049a80eb48e5944c4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AtaqueJugador
+  "da\xF1o": 25
+  alcance: 0.9
+  distanciaFrente: 0.5
+  cooldown: 0.5
+  capasGolpeables:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &215039859
 GameObject:
   m_ObjectHideFlags: 0
