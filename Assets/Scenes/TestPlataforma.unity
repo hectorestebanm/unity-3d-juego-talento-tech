@@ -536,6 +536,7 @@ MonoBehaviour:
   capasGolpeables:
     serializedVersion: 2
     m_Bits: 4294967295
+  duracionBloqueo: 0.9
 --- !u!1 &215039859
 GameObject:
   m_ObjectHideFlags: 0

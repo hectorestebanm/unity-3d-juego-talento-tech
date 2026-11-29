@@ -8,6 +8,12 @@ public class AtaqueJugador : MonoBehaviour
     [SerializeField] private float distanciaFrente = 1f; // qué tan adelante del jugador
     [SerializeField] private float cooldown = 0.5f;    // tiempo entre golpes
     [SerializeField] private LayerMask capasGolpeables = ~0;
+    [SerializeField] private float duracionBloqueo = 0.4f;
+    public bool Atacando
+    {
+        get;
+        private set;
+    }
 
     private InputAction attack;
     private Animator animator;
@@ -34,7 +40,9 @@ public class AtaqueJugador : MonoBehaviour
             return;
         animator.SetTrigger("atacarHeroe");
         StartCoroutine(AplicarDaño(0.20f));
+        StartCoroutine(BloquearMovimiento());
     }
+
     System.Collections.IEnumerator AplicarDaño(float espera)
     {
         yield return new WaitForSeconds(espera);
@@ -55,6 +63,12 @@ public class AtaqueJugador : MonoBehaviour
         }
     }
 
+    System.Collections.IEnumerator BloquearMovimiento()
+    {
+        Atacando = true;
+        yield return new WaitForSeconds(duracionBloqueo);
+        Atacando = false;
+    }
 
     // Dibuja el área del golpe en la Scene para ajustarla
     void OnDrawGizmosSelected()

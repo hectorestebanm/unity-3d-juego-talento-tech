@@ -11,6 +11,7 @@ public class MovHeroe2 : MonoBehaviour
     [SerializeField] private float valMultSpeed = 1.5f;
     [SerializeField] private float rotationSpeed = 10f;
     private Animator animator;
+    private AtaqueJugador ataque;
 
     void Start()
     {
@@ -19,6 +20,7 @@ public class MovHeroe2 : MonoBehaviour
         multSpeed = moveSpeed * valMultSpeed;
         animator = GetComponent<Animator>();
         animator.SetBool("walkHeroe", false);
+        ataque = GetComponent<AtaqueJugador>();
     }
 
     void Update()
@@ -38,6 +40,14 @@ public class MovHeroe2 : MonoBehaviour
     {
         // Movimiento en base a ejes del MUNDO, no de la orientación del personaje
         Vector3 movement = new Vector3(input.x, 0, input.y).normalized;
+
+        // Durante el golpe: frena en horizontal, conserva la caída y sale
+        if (ataque != null && ataque.Atacando)
+        {
+            rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+            animator.SetBool("walkHeroe", false);
+            return;
+        }
 
         rb.linearVelocity = new Vector3(movement.x * moveSpeed, rb.linearVelocity.y, movement.z * moveSpeed);
 
