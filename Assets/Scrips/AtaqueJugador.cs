@@ -30,7 +30,8 @@ public class AtaqueJugador : MonoBehaviour
 
     void Atacar()
     {
-        // Cuando tengas la animación, creá un Trigger "atacar" en el Animator y descomentá:
+        if(animator.GetBool("jumpHeroe"))
+            return;
         animator.SetTrigger("atacarHeroe");
         StartCoroutine(AplicarDaño(0.20f));
     }

@@ -464,7 +464,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 80
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!136 &182672168
 CapsuleCollider:
@@ -530,7 +530,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtaqueJugador
   "da\xF1o": 25
-  alcance: 0.9
+  alcance: 0.4
   distanciaFrente: 0.5
   cooldown: 0.5
   capasGolpeables:
